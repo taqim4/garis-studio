@@ -68,8 +68,10 @@
 
   <main class="flex-1">
     <div id="userView">
-      <section id="beranda" class="gs-hero py-10 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <section id="beranda" class="gs-hero relative overflow-hidden py-10 sm:py-16">
+        <div class="gs-ambient-orb gs-ambient-orb-1" aria-hidden="true"></div>
+        <div class="gs-ambient-orb gs-ambient-orb-2" aria-hidden="true"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2.5 gs-pill-warm px-4 py-1.5 rounded-full text-xs font-bold">
               <span class="gs-pulse-dot w-2.5 h-2.5 rounded-full"></span>
@@ -111,14 +113,20 @@
           </div>
 
           <div class="lg:col-span-5">
-            <div class="gs-bento-hero rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="gs-bento-hero gs-shimmer-card rounded-3xl p-5 sm:p-6 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Kurasi Spesialis</span>
+                <div class="flex items-center gap-2">
+                  <svg class="gs-spin-slow gs-accent-blue" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"></circle>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                  </svg>
+                  <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Kurasi Spesialis</span>
+                </div>
                 <span class="gs-badge-red px-3 py-1 rounded-full text-xs font-bold">Slot Terbatas</span>
               </div>
 
               <div class="grid grid-cols-2 gap-3">
-                <div class="gs-art-card gs-art-blue rounded-2xl p-4 flex flex-col justify-between min-h-40">
+                <div class="gs-art-card gs-art-blue gs-float-slow rounded-2xl p-4 flex flex-col justify-between min-h-40">
                   <div class="flex items-center justify-between">
                     <span class="gs-art-tag px-2.5 py-1 rounded-full text-xs font-bold">Graduation</span>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -132,7 +140,7 @@
                   </div>
                 </div>
 
-                <div class="gs-art-card gs-art-red rounded-2xl p-4 flex flex-col justify-between min-h-40">
+                <div class="gs-art-card gs-art-red gs-float-delayed rounded-2xl p-4 flex flex-col justify-between min-h-40">
                   <div class="flex items-center justify-between">
                     <span class="gs-art-tag px-2.5 py-1 rounded-full text-xs font-bold">Wedding</span>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -163,7 +171,22 @@
         </div>
       </section>
 
-      <section class="py-5">
+      <div class="gs-marquee-wrap py-3" aria-hidden="true">
+        <div class="gs-marquee-track text-xs sm:text-sm font-bold tracking-wide">
+          <span class="gs-marquee-item"><span class="gs-dot-red-sm"></span> Graduation Kampus &amp; Studio</span>
+          <span class="gs-marquee-item"><span class="gs-dot-blue-sm"></span> Wedding Intimate &amp; Full Day</span>
+          <span class="gs-marquee-item"><span class="gs-dot-red-sm"></span> Color Grading Hangat Modern</span>
+          <span class="gs-marquee-item"><span class="gs-dot-blue-sm"></span> Kalender Booking Real-Time</span>
+          <span class="gs-marquee-item"><span class="gs-dot-red-sm"></span> Konsultasi Langsung Fotografer</span>
+          <span class="gs-marquee-item"><span class="gs-dot-blue-sm"></span> Graduation Kampus &amp; Studio</span>
+          <span class="gs-marquee-item"><span class="gs-dot-red-sm"></span> Wedding Intimate &amp; Full Day</span>
+          <span class="gs-marquee-item"><span class="gs-dot-blue-sm"></span> Color Grading Hangat Modern</span>
+          <span class="gs-marquee-item"><span class="gs-dot-red-sm"></span> Kalender Booking Real-Time</span>
+          <span class="gs-marquee-item"><span class="gs-dot-blue-sm"></span> Konsultasi Langsung Fotografer</span>
+        </div>
+      </div>
+
+      <section class="py-5 gs-reveal">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="gs-steps-bar rounded-3xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="flex items-center gap-3.5">
@@ -191,7 +214,7 @@
         </div>
       </section>
 
-      <section id="portofolio" class="py-10 sm:py-14">
+      <section id="portofolio" class="py-10 sm:py-14 gs-reveal">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -237,7 +260,7 @@
         </div>
       </section>
 
-      <section id="paket" class="py-10 sm:py-14">
+      <section id="paket" class="py-10 sm:py-14 gs-reveal">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -255,7 +278,7 @@
         </div>
       </section>
 
-      <section id="booking" class="py-10 sm:py-16 gs-section-warm">
+      <section id="booking" class="py-10 sm:py-16 gs-section-warm gs-reveal">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-6 space-y-6">
             <div class="gs-card rounded-3xl p-6 sm:p-8 space-y-5">
@@ -389,7 +412,7 @@
         </div>
       </section>
 
-      <section class="py-10 sm:py-12">
+      <section class="py-10 sm:py-12 gs-reveal">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="gs-card rounded-3xl p-6 sm:p-8 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">

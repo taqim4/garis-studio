@@ -436,6 +436,7 @@ body.gs-body {
   font-weight: 600;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
   border-left: 4px solid var(--gs-blue);
+  animation: gsToastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .gs-toast.gs-toast-error {
@@ -444,4 +445,235 @@ body.gs-body {
 
 .gs-toast.gs-toast-success {
   border-left-color: #22c55e;
+}
+
+/* --- Animations & Motion --- */
+.gs-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(42px);
+  opacity: 0.38;
+  will-change: transform;
+}
+
+.gs-ambient-orb-1 {
+  width: 260px;
+  height: 260px;
+  top: -60px;
+  right: -40px;
+  background: radial-gradient(circle, rgba(200, 50, 45, 0.42), transparent 70%);
+  animation: gsOrbDrift 13s ease-in-out infinite alternate;
+}
+
+.gs-ambient-orb-2 {
+  width: 240px;
+  height: 240px;
+  bottom: -70px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(30, 77, 140, 0.4), transparent 70%);
+  animation: gsOrbDrift 16s ease-in-out infinite alternate-reverse;
+}
+
+.gs-pulse-dot {
+  position: relative;
+}
+
+.gs-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(200, 50, 45, 0.55);
+  animation: gsPulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.gs-float-slow {
+  animation: gsFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gs-float-delayed {
+  animation: gsFloat 5.5s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
+.gs-spin-slow {
+  animation: gsSpinSlow 14s linear infinite;
+}
+
+.gs-shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gs-shimmer-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: rotate(22deg);
+  pointer-events: none;
+  animation: gsShimmer 6.5s ease-in-out infinite;
+}
+
+.gs-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--gs-blue-soft) 0%, var(--gs-surface) 50%, var(--gs-red-soft) 100%);
+  border-top: 1px solid var(--gs-border);
+  border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  width: max-content;
+  color: var(--gs-ink);
+  animation: gsMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.gs-marquee-wrap:hover .gs-marquee-track {
+  animation-play-state: paused;
+}
+
+.gs-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.gs-dot-red-sm,
+.gs-dot-blue-sm {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.gs-dot-red-sm {
+  background-color: var(--gs-red);
+}
+
+.gs-dot-blue-sm {
+  background-color: var(--gs-blue);
+}
+
+.gs-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gs-reveal.gs-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gs-modal-card {
+  animation: gsModalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gsFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gsOrbDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 18px, 0) scale(1.12);
+  }
+}
+
+@keyframes gsPulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes gsSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gsShimmer {
+  0%, 55% {
+    transform: translateX(-120%) rotate(22deg);
+  }
+  100% {
+    transform: translateX(460%) rotate(22deg);
+  }
+}
+
+@keyframes gsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gsToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gsModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-ambient-orb,
+  .gs-pulse-dot::after,
+  .gs-float-slow,
+  .gs-float-delayed,
+  .gs-spin-slow,
+  .gs-shimmer-card::after,
+  .gs-marquee-track,
+  .gs-toast,
+  .gs-modal-card {
+    animation: none !important;
+  }
+
+  .gs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

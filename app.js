@@ -1059,7 +1059,27 @@
     });
   }
 
+  function initScrollReveal() {
+    const targets = document.querySelectorAll(".gs-reveal");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach(function (node) { node.classList.add("gs-revealed"); });
+      return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("gs-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    targets.forEach(function (node) { observer.observe(node); });
+  }
+
   renderPhotographerInfo();
   bindEvents();
   renderAll();
+  initScrollReveal();
 })();
