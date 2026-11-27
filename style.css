@@ -1,0 +1,295 @@
+:root {
+  --gs-bg: #fbf7f2;
+  --gs-surface: #ffffff;
+  --gs-warm: #f3ece2;
+  --gs-border: #e6ddd1;
+  --gs-ink: #1b2432;
+  --gs-muted: #5a6577;
+  --gs-red: #c8322d;
+  --gs-red-hover: #a72520;
+  --gs-red-soft: #fdeceb;
+  --gs-blue: #1e4d8c;
+  --gs-blue-hover: #15396a;
+  --gs-blue-soft: #eaf1fb;
+  --gs-success: #15803d;
+  --gs-success-soft: #eaf7ef;
+  --gs-warning: #b45309;
+  --gs-warning-soft: #fef3c7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body.gs-body {
+  background-color: var(--gs-bg);
+  color: var(--gs-ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+.gs-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--gs-ink);
+}
+
+.gs-text-muted {
+  color: var(--gs-muted);
+}
+
+.gs-accent-red {
+  color: var(--gs-red);
+}
+
+.gs-accent-blue {
+  color: var(--gs-blue);
+}
+
+.gs-hidden {
+  display: none !important;
+}
+
+.gs-header {
+  background-color: rgba(251, 247, 242, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-logo-mark {
+  background: linear-gradient(135deg, var(--gs-red), var(--gs-blue));
+  color: #ffffff;
+}
+
+.gs-brand-title {
+  color: var(--gs-ink);
+}
+
+.gs-nav-link {
+  color: var(--gs-ink);
+  transition: color 0.15s ease;
+}
+
+.gs-nav-link:hover {
+  color: var(--gs-red);
+}
+
+.gs-mobile-link {
+  color: var(--gs-ink);
+  background-color: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+}
+
+.gs-mode-switch {
+  background-color: var(--gs-warm);
+  border: 1px solid var(--gs-border);
+}
+
+.gs-mode-btn {
+  color: var(--gs-muted);
+  min-height: 36px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gs-mode-btn.gs-mode-active {
+  background-color: var(--gs-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(30, 77, 140, 0.25);
+}
+
+.gs-hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(200, 50, 45, 0.08), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(30, 77, 140, 0.08), transparent 45%);
+}
+
+.gs-section-warm {
+  background-color: var(--gs-warm);
+  border-top: 1px solid var(--gs-border);
+  border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-pill-warm {
+  background-color: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  color: var(--gs-ink);
+}
+
+.gs-dot-red {
+  background-color: var(--gs-red);
+}
+
+.gs-card,
+.gs-showcase-card,
+.gs-stat-card {
+  background-color: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  box-shadow: 0 8px 24px rgba(27, 36, 50, 0.05);
+}
+
+.gs-highlight-item,
+.gs-photographer-box {
+  background-color: var(--gs-bg);
+  border: 1px solid var(--gs-border);
+}
+
+.gs-admin-banner {
+  background: linear-gradient(135deg, #ffffff 0%, var(--gs-blue-soft) 100%);
+  border: 1px solid var(--gs-border);
+}
+
+.gs-icon-red,
+.gs-badge-red {
+  background-color: var(--gs-red-soft);
+  color: var(--gs-red);
+}
+
+.gs-icon-blue,
+.gs-badge-blue {
+  background-color: var(--gs-blue-soft);
+  color: var(--gs-blue);
+}
+
+.gs-badge-success {
+  background-color: var(--gs-success-soft);
+  color: var(--gs-success);
+}
+
+.gs-badge-warning {
+  background-color: var(--gs-warning-soft);
+  color: var(--gs-warning);
+}
+
+.gs-btn-primary {
+  background-color: var(--gs-red);
+  color: #ffffff;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.gs-btn-primary:hover {
+  background-color: var(--gs-red-hover);
+}
+
+.gs-btn-secondary {
+  background-color: var(--gs-blue);
+  color: #ffffff;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.gs-btn-secondary:hover {
+  background-color: var(--gs-blue-hover);
+}
+
+.gs-btn-outline {
+  background-color: var(--gs-surface);
+  color: var(--gs-ink);
+  border: 1px solid var(--gs-border);
+  min-height: 40px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gs-btn-outline:hover {
+  border-color: var(--gs-blue);
+  background-color: var(--gs-blue-soft);
+}
+
+.gs-filter-btn {
+  background-color: var(--gs-surface);
+  color: var(--gs-muted);
+  border: 1px solid var(--gs-border);
+  min-height: 40px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gs-filter-btn.gs-filter-active {
+  background-color: var(--gs-red);
+  border-color: var(--gs-red);
+  color: #ffffff;
+}
+
+.gs-input {
+  background-color: var(--gs-bg);
+  border: 1px solid var(--gs-border);
+  color: var(--gs-ink);
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gs-input:focus {
+  outline: none;
+  border-color: var(--gs-blue);
+  box-shadow: 0 0 0 3px rgba(30, 77, 140, 0.15);
+  background-color: var(--gs-surface);
+}
+
+.gs-package-card {
+  background-color: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gs-package-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(27, 36, 50, 0.08);
+}
+
+.gs-status-available {
+  background-color: var(--gs-success-soft);
+  color: var(--gs-success);
+  border: 1px solid #bbf7d0;
+}
+
+.gs-status-booked {
+  background-color: var(--gs-red-soft);
+  color: var(--gs-red);
+  border: 1px solid #fecaca;
+}
+
+.gs-footer {
+  background-color: var(--gs-surface);
+  border-top: 1px solid var(--gs-border);
+}
+
+.gs-modal-overlay {
+  background-color: rgba(27, 36, 50, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.gs-modal-card {
+  background-color: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  box-shadow: 0 20px 45px rgba(27, 36, 50, 0.2);
+}
+
+.gs-toast {
+  pointer-events: auto;
+  background-color: var(--gs-ink);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  border-left: 4px solid var(--gs-blue);
+}
+
+.gs-toast.gs-toast-error {
+  border-left-color: var(--gs-red);
+}
+
+.gs-toast.gs-toast-success {
+  border-left-color: #22c55e;
+}
