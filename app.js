@@ -10,17 +10,17 @@
     telHref: "tel:+6281234567890"
   };
 
-  function getFutureDate(daysAhead) {
-    const d = new Date();
-    d.setDate(d.getDate() + daysAhead);
-    return formatDateISO(d);
-  }
-
   function formatDateISO(dateObj) {
     const y = dateObj.getFullYear();
     const m = String(dateObj.getMonth() + 1).padStart(2, "0");
     const d = String(dateObj.getDate()).padStart(2, "0");
     return y + "-" + m + "-" + d;
+  }
+
+  function getFutureDate(daysAhead) {
+    const d = new Date();
+    d.setDate(d.getDate() + daysAhead);
+    return formatDateISO(d);
   }
 
   const DEFAULT_PACKAGES = [
@@ -99,8 +99,13 @@
 
   let state = loadState();
   let activeFilter = "semua";
+  let activeOrderFilter = "all";
   let currentMode = "user";
   let modalConfirmHandler = null;
+
+  const now = new Date();
+  let calendarYear = now.getFullYear();
+  let calendarMonth = now.getMonth();
 
   const el = {
     btnModeUser: document.getElementById("btnModeUser"),
@@ -112,14 +117,21 @@
     adminView: document.getElementById("adminView"),
     statTotalPackages: document.getElementById("statTotalPackages"),
     statBookedDates: document.getElementById("statBookedDates"),
+    statNextSlot: document.getElementById("statNextSlot"),
     packageGrid: document.getElementById("packageGrid"),
     bookingForm: document.getElementById("bookingForm"),
     bookingPackage: document.getElementById("bookingPackage"),
+    selectedPkgDuration: document.getElementById("selectedPkgDuration"),
+    selectedPkgPrice: document.getElementById("selectedPkgPrice"),
     bookingDate: document.getElementById("bookingDate"),
     dateStatusBanner: document.getElementById("dateStatusBanner"),
     customerName: document.getElementById("customerName"),
     customerPhone: document.getElementById("customerPhone"),
     bookingNotes: document.getElementById("bookingNotes"),
+    btnCalPrev: document.getElementById("btnCalPrev"),
+    btnCalNext: document.getElementById("btnCalNext"),
+    calMonthLabel: document.getElementById("calMonthLabel"),
+    calendarGrid: document.getElementById("calendarGrid"),
     publicBookedDatesList: document.getElementById("publicBookedDatesList"),
     badgeBookedCount: document.getElementById("badgeBookedCount"),
     userOrdersList: document.getElementById("userOrdersList"),
@@ -202,6 +214,16 @@
     });
   }
 
+  function formatShortDate(dateStr) {
+    if (!isValidDateStr(dateStr)) return "-";
+    const parts = dateStr.split("-");
+    const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return dateObj.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short"
+    });
+  }
+
   function clearNode(node) {
     while (node.firstChild) {
       node.removeChild(node.firstChild);
@@ -244,6 +266,20 @@
     return Array.from(getBookedDateMap().values()).sort(function (a, b) {
       return a.date.localeCompare(b.date);
     });
+  }
+
+  function findNextAvailableDate() {
+    const bookedMap = getBookedDateMap();
+    const probe = new Date();
+    probe.setDate(probe.getDate() + 1);
+    for (let i = 0; i < 90; i += 1) {
+      const candidate = formatDateISO(probe);
+      if (!bookedMap.has(candidate)) {
+        return formatShortDate(candidate);
+      }
+      probe.setDate(probe.getDate() + 1);
+    }
+    return "Cek Kalender";
   }
 
   function showToast(message, type) {
@@ -313,13 +349,22 @@
     const bookedEntries = getSortedBookedEntries();
     el.statTotalPackages.textContent = String(state.packages.length);
     el.statBookedDates.textContent = String(bookedEntries.length);
-    el.badgeBookedCount.textContent = String(bookedEntries.length) + " Tanggal";
+    el.statNextSlot.textContent = findNextAvailableDate();
+    el.badgeBookedCount.textContent = String(bookedEntries.length) + " Terisi";
 
     const pendingCount = state.orders.filter(function (o) { return o.status === "pending"; }).length;
     const acceptedCount = state.orders.filter(function (o) { return o.status === "accepted"; }).length;
     el.adminStatPending.textContent = String(pendingCount);
     el.adminStatAccepted.textContent = String(acceptedCount);
     el.adminStatPackages.textContent = String(state.packages.length);
+  }
+
+  function setPackageFilter(filterValue) {
+    activeFilter = filterValue || "semua";
+    document.querySelectorAll(".gs-filter-btn").forEach(function (btn) {
+      btn.classList.toggle("gs-filter-active", btn.getAttribute("data-filter") === activeFilter);
+    });
+    renderPackagesGrid();
   }
 
   function renderPackagesGrid() {
@@ -329,29 +374,38 @@
     });
 
     if (filtered.length === 0) {
-      const empty = createEl("div", "gs-card rounded-2xl p-6 col-span-full text-center gs-text-muted text-sm", "Belum ada paket pada kategori ini.");
-      el.packageGrid.appendChild(empty);
+      el.packageGrid.appendChild(createEl("div", "gs-card rounded-2xl p-6 col-span-full text-center gs-text-muted text-sm", "Belum ada paket pada kategori ini."));
       return;
     }
 
-    filtered.forEach(function (pkg) {
-      const card = createEl("article", "gs-package-card rounded-3xl p-6 flex flex-col justify-between gap-5");
-
-      const top = createEl("div", "space-y-3");
-      const badgeRow = createEl("div", "flex items-center justify-between gap-2");
+    filtered.forEach(function (pkg, idx) {
       const isWedding = pkg.category === "wedding";
+      const card = createEl("article", "gs-package-card rounded-3xl flex flex-col justify-between");
+
+      const strip = createEl("div", isWedding ? "gs-pkg-strip-red" : "gs-pkg-strip-blue");
+      card.appendChild(strip);
+
+      const inner = createEl("div", "p-6 flex-1 flex flex-col justify-between gap-5");
+      const top = createEl("div", "space-y-3");
+
+      const badgeRow = createEl("div", "flex items-center justify-between gap-2");
       const badge = createEl("span", (isWedding ? "gs-badge-red" : "gs-badge-blue") + " px-3 py-1 rounded-full text-xs font-bold uppercase", pkg.category);
-      const duration = createEl("span", "text-xs font-medium gs-text-muted", pkg.duration);
       badgeRow.appendChild(badge);
-      badgeRow.appendChild(duration);
+
+      if (idx === 1 || pkg.id === "pkg-wed-intimate") {
+        badgeRow.appendChild(createEl("span", "gs-badge-warning px-2.5 py-1 rounded-full text-xs font-bold", "Favorit"));
+      } else {
+        badgeRow.appendChild(createEl("span", "text-xs font-semibold gs-text-muted", pkg.duration));
+      }
 
       const title = createEl("h3", "gs-heading text-xl font-bold", pkg.name);
-      const price = createEl("p", "text-2xl font-bold " + (isWedding ? "gs-accent-red" : "gs-accent-blue"), formatRupiah(pkg.price));
+      const durationSub = createEl("p", "text-xs gs-text-muted font-medium", pkg.duration);
+      const price = createEl("p", "text-2xl sm:text-3xl font-extrabold " + (isWedding ? "gs-accent-red" : "gs-accent-blue"), formatRupiah(pkg.price));
 
-      const featList = createEl("ul", "space-y-1.5 text-sm gs-text-muted pt-1");
+      const featList = createEl("ul", "space-y-2 text-sm gs-text-muted pt-1");
       (pkg.features || []).forEach(function (feat) {
-        const li = createEl("li", "flex items-start gap-2");
-        const bullet = createEl("span", isWedding ? "gs-accent-red font-bold" : "gs-accent-blue font-bold", "•");
+        const li = createEl("li", "flex items-start gap-2.5");
+        const bullet = createEl("span", (isWedding ? "gs-badge-red" : "gs-badge-blue") + " w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold flex-shrink-0", "✓");
         const featText = createEl("span", "", feat);
         li.appendChild(bullet);
         li.appendChild(featText);
@@ -360,21 +414,35 @@
 
       top.appendChild(badgeRow);
       top.appendChild(title);
+      top.appendChild(durationSub);
       top.appendChild(price);
       top.appendChild(featList);
 
-      const pickBtn = createEl("button", (isWedding ? "gs-btn-primary" : "gs-btn-secondary") + " w-full py-3 px-4 rounded-xl text-sm font-bold", "Pilih Paket Ini");
+      const pickBtn = createEl("button", (isWedding ? "gs-btn-primary" : "gs-btn-secondary") + " w-full py-3 px-4 rounded-2xl text-sm font-bold", "Pilih Paket Ini");
       pickBtn.type = "button";
       pickBtn.addEventListener("click", function () {
         el.bookingPackage.value = pkg.id;
+        updateSelectedPackageSummary();
         document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
         showToast("Paket \"" + pkg.name + "\" dipilih.", "success");
       });
 
-      card.appendChild(top);
-      card.appendChild(pickBtn);
+      inner.appendChild(top);
+      inner.appendChild(pickBtn);
+      card.appendChild(inner);
       el.packageGrid.appendChild(card);
     });
+  }
+
+  function updateSelectedPackageSummary() {
+    const selected = state.packages.find(function (p) { return p.id === el.bookingPackage.value; });
+    if (!selected) {
+      el.selectedPkgDuration.textContent = "-";
+      el.selectedPkgPrice.textContent = "-";
+      return;
+    }
+    el.selectedPkgDuration.textContent = selected.duration;
+    el.selectedPkgPrice.textContent = formatRupiah(selected.price);
   }
 
   function renderBookingSelect() {
@@ -389,6 +457,7 @@
     if (previous && state.packages.some(function (p) { return p.id === previous; })) {
       el.bookingPackage.value = previous;
     }
+    updateSelectedPackageSummary();
   }
 
   function updateDateAvailabilityBanner() {
@@ -409,6 +478,58 @@
     }
   }
 
+  function renderCalendar() {
+    clearNode(el.calendarGrid);
+    const monthDate = new Date(calendarYear, calendarMonth, 1);
+    el.calMonthLabel.textContent = monthDate.toLocaleDateString("id-ID", {
+      month: "long",
+      year: "numeric"
+    });
+
+    const firstWeekday = monthDate.getDay();
+    const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+    const todayStr = formatDateISO(new Date());
+    const selectedStr = el.bookingDate.value;
+    const bookedMap = getBookedDateMap();
+
+    for (let blank = 0; blank < firstWeekday; blank += 1) {
+      el.calendarGrid.appendChild(createEl("div", "gs-cal-empty", ""));
+    }
+
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const dateStr = calendarYear + "-" + String(calendarMonth + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = String(day);
+
+      if (dateStr < todayStr) {
+        btn.className = "gs-cal-day gs-cal-past";
+        btn.disabled = true;
+      } else if (bookedMap.has(dateStr)) {
+        btn.className = "gs-cal-day gs-cal-booked";
+        btn.disabled = true;
+        btn.setAttribute("title", "Sudah dibooking");
+      } else if (selectedStr === dateStr) {
+        btn.className = "gs-cal-day gs-cal-selected";
+        btn.addEventListener("click", function () {
+          el.bookingDate.value = dateStr;
+          updateDateAvailabilityBanner();
+          renderCalendar();
+        });
+      } else {
+        btn.className = "gs-cal-day gs-cal-open";
+        btn.addEventListener("click", function () {
+          el.bookingDate.value = dateStr;
+          updateDateAvailabilityBanner();
+          renderCalendar();
+          showToast("Tanggal " + formatIndoDate(dateStr) + " dipilih.", "success");
+        });
+      }
+
+      el.calendarGrid.appendChild(btn);
+    }
+  }
+
   function renderPublicBookedDates() {
     clearNode(el.publicBookedDatesList);
     const entries = getSortedBookedEntries();
@@ -418,10 +539,8 @@
     }
     entries.forEach(function (entry) {
       const row = createEl("div", "gs-highlight-item px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs sm:text-sm");
-      const dateText = createEl("span", "font-bold", formatIndoDate(entry.date));
-      const tag = createEl("span", "gs-badge-red px-2.5 py-0.5 rounded-full text-xs font-semibold", "Penuh");
-      row.appendChild(dateText);
-      row.appendChild(tag);
+      row.appendChild(createEl("span", "font-bold", formatIndoDate(entry.date)));
+      row.appendChild(createEl("span", "gs-badge-red px-2.5 py-0.5 rounded-full text-xs font-bold", "Sudah Dibooking"));
       el.publicBookedDatesList.appendChild(row);
     });
   }
@@ -444,13 +563,14 @@
 
       const left = createEl("div", "space-y-1");
       const head = createEl("div", "flex flex-wrap items-center gap-2");
-      head.appendChild(createEl("span", "font-bold text-sm", order.id + " — " + order.packageName));
+      head.appendChild(createEl("span", "gs-badge-blue px-2.5 py-0.5 rounded-lg text-xs font-extrabold", order.id));
+      head.appendChild(createEl("span", "font-bold text-sm", order.packageName));
       head.appendChild(createEl("span", meta.cls + " px-2.5 py-0.5 rounded-full text-xs font-bold", meta.label));
       const sub = createEl("p", "text-xs gs-text-muted", "Atas nama: " + order.customerName + " (" + order.customerPhone + ") • Tanggal: " + formatIndoDate(order.eventDate));
       left.appendChild(head);
       left.appendChild(sub);
 
-      const price = createEl("span", "font-bold text-sm gs-accent-blue flex-shrink-0", formatRupiah(order.price));
+      const price = createEl("span", "font-extrabold text-sm sm:text-base gs-accent-blue flex-shrink-0", formatRupiah(order.price));
       card.appendChild(left);
       card.appendChild(price);
       el.userOrdersList.appendChild(card);
@@ -459,12 +579,16 @@
 
   function renderAdminOrders() {
     clearNode(el.adminOrdersList);
-    if (state.orders.length === 0) {
-      el.adminOrdersList.appendChild(createEl("p", "text-sm gs-text-muted", "Belum ada pesanan masuk."));
+    const filteredOrders = state.orders.slice().reverse().filter(function (order) {
+      return activeOrderFilter === "all" || order.status === activeOrderFilter;
+    });
+
+    if (filteredOrders.length === 0) {
+      el.adminOrdersList.appendChild(createEl("p", "text-sm gs-text-muted", "Tidak ada pesanan pada filter ini."));
       return;
     }
 
-    state.orders.slice().reverse().forEach(function (order) {
+    filteredOrders.forEach(function (order) {
       const meta = getStatusMeta(order.status);
       const item = createEl("div", "gs-highlight-item rounded-2xl p-4 space-y-3");
 
@@ -472,7 +596,7 @@
       const info = createEl("div", "space-y-1");
       info.appendChild(createEl("p", "font-bold text-sm sm:text-base", order.id + " • " + order.packageName));
       info.appendChild(createEl("p", "text-xs sm:text-sm gs-text-muted", "Pemesan: " + order.customerName + " • Telp: " + order.customerPhone));
-      info.appendChild(createEl("p", "text-xs sm:text-sm font-semibold gs-accent-blue", "Tanggal Acara: " + formatIndoDate(order.eventDate) + " (" + formatRupiah(order.price) + ")"));
+      info.appendChild(createEl("p", "text-xs sm:text-sm font-bold gs-accent-blue", "Tanggal Acara: " + formatIndoDate(order.eventDate) + " (" + formatRupiah(order.price) + ")"));
       if (order.notes) {
         info.appendChild(createEl("p", "text-xs gs-text-muted", "Catatan: " + order.notes));
       }
@@ -568,13 +692,13 @@
       info.appendChild(createEl("p", "text-xs gs-text-muted", formatRupiah(pkg.price) + " • " + pkg.duration));
 
       const btns = createEl("div", "flex items-center gap-2 flex-shrink-0");
-      const editBtn = createEl("button", "gs-btn-outline px-3 py-1.5 rounded-xl text-xs font-semibold", "Perbarui");
+      const editBtn = createEl("button", "gs-btn-outline px-3 py-1.5 rounded-xl text-xs font-bold", "Perbarui");
       editBtn.type = "button";
       editBtn.addEventListener("click", function () {
         startEditPackage(pkg);
       });
 
-      const delBtn = createEl("button", "gs-btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold", "Hapus");
+      const delBtn = createEl("button", "gs-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold", "Hapus");
       delBtn.type = "button";
       delBtn.addEventListener("click", function () {
         openModal({
@@ -636,7 +760,7 @@
       row.appendChild(info);
 
       if (entry.source === "manual") {
-        const unlockBtn = createEl("button", "gs-btn-outline px-2.5 py-1 rounded-lg text-xs font-semibold flex-shrink-0", "Buka");
+        const unlockBtn = createEl("button", "gs-btn-outline px-2.5 py-1 rounded-lg text-xs font-bold flex-shrink-0", "Buka");
         unlockBtn.type = "button";
         unlockBtn.addEventListener("click", function () {
           state.manualBlocks = state.manualBlocks.filter(function (b) { return b.id !== entry.refId; });
@@ -646,7 +770,7 @@
         });
         row.appendChild(unlockBtn);
       } else {
-        row.appendChild(createEl("span", "gs-badge-blue px-2 py-0.5 rounded-full text-xs font-semibold flex-shrink-0", "Dari Pesanan"));
+        row.appendChild(createEl("span", "gs-badge-blue px-2 py-0.5 rounded-full text-xs font-bold flex-shrink-0", "Dari Pesanan"));
       }
       el.adminBookedDatesList.appendChild(row);
     });
@@ -819,6 +943,7 @@
     renderPackagesGrid();
     renderBookingSelect();
     updateDateAvailabilityBanner();
+    renderCalendar();
     renderPublicBookedDates();
     renderUserOrders();
     renderAdminOrders();
@@ -854,17 +979,57 @@
       });
     });
 
-    document.querySelectorAll(".gs-filter-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeFilter = btn.getAttribute("data-filter") || "semua";
-        document.querySelectorAll(".gs-filter-btn").forEach(function (b) {
-          b.classList.toggle("gs-filter-active", b === btn);
-        });
-        renderPackagesGrid();
+    document.querySelectorAll("[data-portfolio-filter]").forEach(function (tile) {
+      tile.addEventListener("click", function () {
+        setPackageFilter(tile.getAttribute("data-portfolio-filter"));
       });
     });
 
-    el.bookingDate.addEventListener("change", updateDateAvailabilityBanner);
+    document.querySelectorAll(".gs-filter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setPackageFilter(btn.getAttribute("data-filter"));
+      });
+    });
+
+    document.querySelectorAll(".gs-order-filter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeOrderFilter = btn.getAttribute("data-order-filter") || "all";
+        document.querySelectorAll(".gs-order-filter-btn").forEach(function (b) {
+          b.classList.toggle("gs-filter-active", b === btn);
+        });
+        renderAdminOrders();
+      });
+    });
+
+    el.btnCalPrev.addEventListener("click", function () {
+      calendarMonth -= 1;
+      if (calendarMonth < 0) {
+        calendarMonth = 11;
+        calendarYear -= 1;
+      }
+      renderCalendar();
+    });
+
+    el.btnCalNext.addEventListener("click", function () {
+      calendarMonth += 1;
+      if (calendarMonth > 11) {
+        calendarMonth = 0;
+        calendarYear += 1;
+      }
+      renderCalendar();
+    });
+
+    el.bookingPackage.addEventListener("change", updateSelectedPackageSummary);
+    el.bookingDate.addEventListener("change", function () {
+      if (isValidDateStr(el.bookingDate.value)) {
+        const parts = el.bookingDate.value.split("-");
+        calendarYear = Number(parts[0]);
+        calendarMonth = Number(parts[1]) - 1;
+      }
+      updateDateAvailabilityBanner();
+      renderCalendar();
+    });
+
     el.bookingForm.addEventListener("submit", handleBookingSubmit);
     el.adminPackageForm.addEventListener("submit", handleAdminPackageSubmit);
     el.btnCancelEditPkg.addEventListener("click", resetPackageForm);

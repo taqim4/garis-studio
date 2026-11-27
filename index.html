@@ -9,41 +9,42 @@
   <title>Garis Studio — Booking Fotografi Graduation &amp; Wedding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="gs-body min-h-screen flex flex-col">
   <header class="gs-header sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <a href="#beranda" class="flex items-center gap-2.5 focus:outline-none">
-          <span class="gs-logo-mark inline-flex items-center justify-center w-10 h-10 rounded-xl">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+        <a href="#beranda" class="flex items-center gap-3 focus:outline-none">
+          <span class="gs-logo-mark inline-flex items-center justify-center w-10 h-10 rounded-2xl shadow-sm">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="6" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"></rect>
+              <rect x="3" y="6" width="18" height="14" rx="3.5" stroke="currentColor" stroke-width="2"></rect>
               <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"></circle>
               <path d="M8 6L9.5 3.5H14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             </svg>
           </span>
           <span class="flex flex-col leading-tight">
-            <span class="gs-brand-title text-lg font-bold tracking-tight">Garis Studio</span>
-            <span class="text-xs gs-text-muted">Graduation &amp; Wedding</span>
+            <span class="gs-brand-title text-lg font-extrabold tracking-tight">Garis Studio</span>
+            <span class="text-xs gs-text-muted font-medium">Graduation &amp; Wedding</span>
           </span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Navigasi utama">
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold" aria-label="Navigasi utama">
+          <a href="#portofolio" class="gs-nav-link">Gaya Karya</a>
           <a href="#paket" class="gs-nav-link">Paket Foto</a>
           <a href="#booking" class="gs-nav-link">Pesan Jadwal</a>
-          <a href="#jadwal" class="gs-nav-link">Tanggal Terisi</a>
-          <a href="#kontak" class="gs-nav-link">Kontak Fotografer</a>
+          <a href="#jadwal" class="gs-nav-link">Kalender</a>
+          <a href="#kontak" class="gs-nav-link">Fotografer</a>
         </nav>
 
         <div class="flex items-center gap-2">
-          <div class="gs-mode-switch p-1 rounded-xl flex items-center" role="group" aria-label="Mode tampilan">
-            <button type="button" id="btnModeUser" class="gs-mode-btn gs-mode-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+          <div class="gs-mode-switch p-1 rounded-2xl flex items-center" role="group" aria-label="Mode tampilan">
+            <button type="button" id="btnModeUser" class="gs-mode-btn gs-mode-active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
               Pelanggan
             </button>
-            <button type="button" id="btnModeAdmin" class="gs-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+            <button type="button" id="btnModeAdmin" class="gs-mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
               Admin
             </button>
           </div>
@@ -55,11 +56,12 @@
         </div>
       </div>
 
-      <nav id="mobileNav" class="gs-hidden md:hidden pb-4 pt-2 border-t border-gray-200 flex flex-col gap-2 text-sm font-medium" aria-label="Navigasi seluler">
-        <a href="#paket" class="gs-mobile-link px-3 py-2 rounded-xl">Paket Foto</a>
-        <a href="#booking" class="gs-mobile-link px-3 py-2 rounded-xl">Pesan Jadwal</a>
-        <a href="#jadwal" class="gs-mobile-link px-3 py-2 rounded-xl">Tanggal Terisi</a>
-        <a href="#kontak" class="gs-mobile-link px-3 py-2 rounded-xl">Kontak Fotografer</a>
+      <nav id="mobileNav" class="gs-hidden md:hidden pb-4 pt-2 border-t border-gray-200 flex flex-col gap-2 text-sm font-semibold" aria-label="Navigasi seluler">
+        <a href="#portofolio" class="gs-mobile-link px-3.5 py-2.5 rounded-xl">Gaya Karya</a>
+        <a href="#paket" class="gs-mobile-link px-3.5 py-2.5 rounded-xl">Paket Foto</a>
+        <a href="#booking" class="gs-mobile-link px-3.5 py-2.5 rounded-xl">Pesan Jadwal</a>
+        <a href="#jadwal" class="gs-mobile-link px-3.5 py-2.5 rounded-xl">Kalender Ketersediaan</a>
+        <a href="#kontak" class="gs-mobile-link px-3.5 py-2.5 rounded-xl">Kontak Fotografer</a>
       </nav>
     </div>
   </header>
@@ -67,78 +69,170 @@
   <main class="flex-1">
     <div id="userView">
       <section id="beranda" class="gs-hero py-10 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <span class="gs-pill-warm inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold">
-              <span class="gs-dot-red w-2 h-2 rounded-full"></span>
-              Booking Resmi Studio Fotografi Indonesia
-            </span>
-            <h1 class="gs-heading text-3xl sm:text-5xl font-bold leading-tight">
-              Abadikan Momen <span class="gs-accent-red">Graduation</span> &amp; <span class="gs-accent-blue">Wedding</span> dengan Hangat &amp; Berkelas
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 gs-pill-warm px-4 py-1.5 rounded-full text-xs font-bold">
+              <span class="gs-pulse-dot w-2.5 h-2.5 rounded-full"></span>
+              <span>Studio Fotografi Editorial — Jadwal Real-Time</span>
+            </div>
+
+            <h1 class="gs-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              Abadikan Momen <span class="gs-accent-red italic">Graduation</span> &amp; <span class="gs-accent-blue">Wedding</span> Penuh Cerita
             </h1>
+
             <p class="gs-text-muted text-base sm:text-lg max-w-2xl leading-relaxed">
-              Pilih paket fotografi terkurasi, periksa ketersediaan tanggal secara langsung, dan pesan sesi Anda dalam hitungan menit bersama tim fotografer Garis Studio.
+              Setiap bingkai dirangkai dengan pencahayaan hangat modern, komposisi bersih, dan pengarah gaya profesional. Cek tanggal kosong langsung dan amankan sesi Anda tanpa antre lama.
             </p>
+
             <div class="flex flex-wrap gap-3 pt-1">
-              <a href="#booking" class="gs-btn-primary px-6 py-3 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center">
-                Pesan Jadwal Sekarang
+              <a href="#booking" class="gs-btn-primary px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 shadow-sm">
+                <span>Pesan Jadwal Sekarang</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="#paket" class="gs-btn-secondary px-6 py-3 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center">
-                Lihat Daftar Paket
+              <a href="#paket" class="gs-btn-secondary px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 shadow-sm">
+                <span>Eksplorasi Paket</span>
               </a>
             </div>
-            <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
-              <div class="gs-stat-card p-3 rounded-2xl">
-                <p class="text-lg sm:text-xl font-bold gs-accent-blue" id="statTotalPackages">0</p>
-                <p class="text-xs gs-text-muted">Paket Tersedia</p>
+
+            <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+              <div class="gs-stat-card p-3.5 rounded-2xl">
+                <p class="text-xl sm:text-2xl font-extrabold gs-accent-blue" id="statTotalPackages">0</p>
+                <p class="text-xs gs-text-muted font-medium mt-0.5">Paket Terkurasi</p>
               </div>
-              <div class="gs-stat-card p-3 rounded-2xl">
-                <p class="text-lg sm:text-xl font-bold gs-accent-red" id="statBookedDates">0</p>
-                <p class="text-xs gs-text-muted">Tanggal Terbooking</p>
+              <div class="gs-stat-card p-3.5 rounded-2xl">
+                <p class="text-xl sm:text-2xl font-extrabold gs-accent-red" id="statBookedDates">0</p>
+                <p class="text-xs gs-text-muted font-medium mt-0.5">Tanggal Terisi</p>
               </div>
-              <div class="gs-stat-card p-3 rounded-2xl">
-                <p class="text-lg sm:text-xl font-bold text-gray-800">1 Hari</p>
-                <p class="text-xs gs-text-muted">Konfirmasi Cepat</p>
+              <div class="gs-stat-card p-3.5 rounded-2xl">
+                <p class="text-xl sm:text-2xl font-extrabold gs-ink-text" id="statNextSlot">Besok</p>
+                <p class="text-xs gs-text-muted font-medium mt-0.5">Slot Terdekat</p>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-5">
-            <div class="gs-showcase-card rounded-3xl p-6 sm:p-7 space-y-5">
+            <div class="gs-bento-hero rounded-3xl p-5 sm:p-6 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider gs-accent-blue">Sorotan Layanan</span>
-                <span class="gs-badge-red px-2.5 py-1 rounded-full text-xs font-semibold">Slot Terbatas</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Kurasi Spesialis</span>
+                <span class="gs-badge-red px-3 py-1 rounded-full text-xs font-bold">Slot Terbatas</span>
               </div>
-              <div class="space-y-4">
-                <div class="gs-highlight-item p-4 rounded-2xl flex items-start gap-3.5">
-                  <span class="gs-icon-blue w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M12 3L2 8L12 13L22 8L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
-                      <path d="M6 10.5V16C6 17.66 8.69 19 12 19C15.31 19 18 17.66 18 16V10.5" stroke="currentColor" stroke-width="2"></path>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="gs-art-card gs-art-blue rounded-2xl p-4 flex flex-col justify-between min-h-40">
+                  <div class="flex items-center justify-between">
+                    <span class="gs-art-tag px-2.5 py-1 rounded-full text-xs font-bold">Graduation</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 4L2 9L12 14L22 9L12 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                      <path d="M6 11.5V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11.5" stroke="currentColor" stroke-width="2"></path>
                     </svg>
-                  </span>
-                  <div>
-                    <h2 class="font-bold text-sm sm:text-base">Sesi Graduation Kampus &amp; Studio</h2>
-                    <p class="text-xs sm:text-sm gs-text-muted mt-0.5">Pengarah gaya ramah, edit warna hangat modern, file siap cetak dan sosial media.</p>
+                  </div>
+                  <div class="pt-6">
+                    <p class="font-bold text-sm sm:text-base leading-snug">Wisuda Kampus &amp; Studio</p>
+                    <p class="text-xs opacity-90 mt-1">Color grading hangat &amp; natural</p>
                   </div>
                 </div>
-                <div class="gs-highlight-item p-4 rounded-2xl flex items-start gap-3.5">
-                  <span class="gs-icon-red w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+                <div class="gs-art-card gs-art-red rounded-2xl p-4 flex flex-col justify-between min-h-40">
+                  <div class="flex items-center justify-between">
+                    <span class="gs-art-tag px-2.5 py-1 rounded-full text-xs font-bold">Wedding</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M12 20.5C12 20.5 4 15.2 4 9.2C4 6.5 6.1 4.5 8.7 4.5C10.3 4.5 11.4 5.3 12 6.3C12.6 5.3 13.7 4.5 15.3 4.5C17.9 4.5 20 6.5 20 9.2C20 15.2 12 20.5 12 20.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
                     </svg>
-                  </span>
-                  <div>
-                    <h2 class="font-bold text-sm sm:text-base">Dokumentasi Wedding &amp; Intimate</h2>
-                    <p class="text-xs sm:text-sm gs-text-muted mt-0.5">Liputan akad hingga resepsi, dua fotografer berpengalaman, album eksklusif.</p>
+                  </div>
+                  <div class="pt-6">
+                    <p class="font-bold text-sm sm:text-base leading-snug">Akad &amp; Resepsi Elegan</p>
+                    <p class="text-xs opacity-90 mt-1">Liputan candid &amp; potret keluarga</p>
                   </div>
                 </div>
               </div>
-              <div class="pt-2 border-t border-gray-200 flex items-center justify-between text-xs sm:text-sm">
-                <span class="gs-text-muted">Butuh konsultasi konsep?</span>
-                <a href="#kontak" class="font-semibold gs-accent-blue hover:underline">Tanya Fotografer &rarr;</a>
+
+              <div class="gs-highlight-item p-4 rounded-2xl flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="gs-icon-blue w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm">
+                    GS
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold">Konsultasi Konsep Gratis</p>
+                    <p class="text-xs gs-text-muted">Hubungi fotografer langsung sebelum booking</p>
+                  </div>
+                </div>
+                <a href="#kontak" class="gs-btn-outline px-3 py-2 rounded-xl text-xs font-bold flex-shrink-0">Hubungi</a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="gs-steps-bar rounded-3xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3.5">
+              <span class="gs-step-num gs-step-blue w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm flex-shrink-0">1</span>
+              <div>
+                <p class="font-bold text-sm">Pilih Paket Sesuai Acara</p>
+                <p class="text-xs gs-text-muted">Graduation personal/grup hingga Wedding full day.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <span class="gs-step-num gs-step-red w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm flex-shrink-0">2</span>
+              <div>
+                <p class="font-bold text-sm">Cek Kalender &amp; Isi Data</p>
+                <p class="text-xs gs-text-muted">Pilih tanggal tersedia, masukkan nama &amp; nomor aktif.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <span class="gs-step-num gs-step-blue w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm flex-shrink-0">3</span>
+              <div>
+                <p class="font-bold text-sm">Admin Konfirmasi &amp; Kunci Jadwal</p>
+                <p class="text-xs gs-text-muted">Tanggal langsung terkunci aman hanya untuk sesi Anda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portofolio" class="py-10 sm:py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Signature Look</span>
+              <h2 class="gs-heading text-2xl sm:text-3xl font-bold mt-1">Gaya Visual &amp; Nuansa Garis Studio</h2>
+            </div>
+            <p class="text-xs sm:text-sm gs-text-muted max-w-md">Perpaduan warna kulit alami, kontras lembut, dan sentuhan editorial hangat untuk kenangan jangka panjang.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="#paket" data-portfolio-filter="graduation" class="gs-portfolio-tile gs-tile-grad-1 rounded-3xl p-5 flex flex-col justify-between min-h-48">
+              <span class="gs-tile-chip px-3 py-1 rounded-full text-xs font-bold self-start">Graduation • Outdoor</span>
+              <div>
+                <p class="font-bold text-lg text-white">Golden Hour Kampus</p>
+                <p class="text-xs text-white opacity-90 mt-1">Potret wisuda dengan cahaya sore alami &amp; pose santai.</p>
+              </div>
+            </a>
+
+            <a href="#paket" data-portfolio-filter="wedding" class="gs-portfolio-tile gs-tile-wed-1 rounded-3xl p-5 flex flex-col justify-between min-h-48">
+              <span class="gs-tile-chip px-3 py-1 rounded-full text-xs font-bold self-start">Wedding • Intimate</span>
+              <div>
+                <p class="font-bold text-lg text-white">Sakralnya Momen Akad</p>
+                <p class="text-xs text-white opacity-90 mt-1">Dokumentasi detail ekspresi haru dan kehangatan keluarga.</p>
+              </div>
+            </a>
+
+            <a href="#paket" data-portfolio-filter="graduation" class="gs-portfolio-tile gs-tile-grad-2 rounded-3xl p-5 flex flex-col justify-between min-h-48">
+              <span class="gs-tile-chip px-3 py-1 rounded-full text-xs font-bold self-start">Graduation • Grup</span>
+              <div>
+                <p class="font-bold text-lg text-white">Selebrasi Sahabat</p>
+                <p class="text-xs text-white opacity-90 mt-1">Komposisi grup dinamis untuk kelulusan bersama tim terbaik.</p>
+              </div>
+            </a>
+
+            <a href="#paket" data-portfolio-filter="wedding" class="gs-portfolio-tile gs-tile-wed-2 rounded-3xl p-5 flex flex-col justify-between min-h-48">
+              <span class="gs-tile-chip px-3 py-1 rounded-full text-xs font-bold self-start">Wedding • Full Day</span>
+              <div>
+                <p class="font-bold text-lg text-white">Resepsi Modern Hangat</p>
+                <p class="text-xs text-white opacity-90 mt-1">Lighting artistik untuk suasana malam gedung yang elegan.</p>
+              </div>
+            </a>
           </div>
         </div>
       </section>
@@ -147,13 +241,13 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider gs-accent-red">Pilihan Paket</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-red">Pilihan Paket</span>
               <h2 class="gs-heading text-2xl sm:text-3xl font-bold mt-1">Paket Fotografi Garis Studio</h2>
             </div>
             <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori paket">
-              <button type="button" class="gs-filter-btn gs-filter-active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-filter="semua">Semua Paket</button>
-              <button type="button" class="gs-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-filter="graduation">Graduation</button>
-              <button type="button" class="gs-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-filter="wedding">Wedding</button>
+              <button type="button" class="gs-filter-btn gs-filter-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="semua">Semua Paket</button>
+              <button type="button" class="gs-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="graduation">Graduation</button>
+              <button type="button" class="gs-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="wedding">Wedding</button>
             </div>
           </div>
 
@@ -161,94 +255,135 @@
         </div>
       </section>
 
-      <section id="booking" class="py-10 sm:py-14 gs-section-warm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7">
+      <section id="booking" class="py-10 sm:py-16 gs-section-warm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-6">
             <div class="gs-card rounded-3xl p-6 sm:p-8 space-y-5">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider gs-accent-blue">Formulir Reservasi</span>
-                <h2 class="gs-heading text-2xl font-bold mt-1">Pesan Paket &amp; Tanggal Sesi</h2>
-                <p class="text-sm gs-text-muted mt-1">Lengkapi data diri Anda. Pesanan akan langsung masuk ke sistem antrean admin untuk dikonfirmasi.</p>
+                <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Formulir Reservasi</span>
+                <h2 class="gs-heading text-2xl sm:text-3xl font-bold mt-1">Pesan Paket &amp; Tanggal Sesi</h2>
+                <p class="text-sm gs-text-muted mt-1">Pilih paket dan tanggal dari formulir atau klik langsung tanggal tersedia pada kalender di samping.</p>
               </div>
 
               <form id="bookingForm" class="space-y-4" novalidate>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="bookingPackage" class="block text-sm font-semibold mb-1.5">Pilih Paket</label>
-                    <select id="bookingPackage" name="packageId" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required></select>
-                  </div>
-                  <div>
-                    <label for="bookingDate" class="block text-sm font-semibold mb-1.5">Pilih Tanggal Pemotretan</label>
-                    <input type="date" id="bookingDate" name="eventDate" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
-                  </div>
+                <div>
+                  <label for="bookingPackage" class="block text-sm font-bold mb-1.5">Pilih Paket Fotografi</label>
+                  <select id="bookingPackage" name="packageId" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm font-medium" required></select>
                 </div>
 
-                <div id="dateStatusBanner" class="gs-hidden px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+                <div id="selectedPkgSummary" class="gs-highlight-item px-4 py-3 rounded-2xl flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <span class="gs-text-muted font-medium" id="selectedPkgDuration">-</span>
+                  <span class="font-extrabold gs-accent-red" id="selectedPkgPrice">-</span>
+                </div>
+
+                <div>
+                  <label for="bookingDate" class="block text-sm font-bold mb-1.5">Tanggal Pemotretan</label>
+                  <input type="date" id="bookingDate" name="eventDate" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm font-medium" required>
+                </div>
+
+                <div id="dateStatusBanner" class="gs-hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold"></div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="customerName" class="block text-sm font-semibold mb-1.5">Nama Lengkap</label>
+                    <label for="customerName" class="block text-sm font-bold mb-1.5">Nama Lengkap</label>
                     <input type="text" id="customerName" name="customerName" maxlength="80" placeholder="Contoh: Nadia Kusuma" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                   </div>
                   <div>
-                    <label for="customerPhone" class="block text-sm font-semibold mb-1.5">Nomor Telepon / WhatsApp</label>
+                    <label for="customerPhone" class="block text-sm font-bold mb-1.5">Nomor Telepon / WhatsApp</label>
                     <input type="tel" id="customerPhone" name="customerPhone" maxlength="18" placeholder="Contoh: 081234567890" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                   </div>
                 </div>
 
                 <div>
-                  <label for="bookingNotes" class="block text-sm font-semibold mb-1.5">Lokasi / Catatan Tambahan (Opsional)</label>
-                  <textarea id="bookingNotes" name="notes" rows="3" maxlength="250" placeholder="Contoh: Lokasi kampus UGM atau gedung resepsi, estimasi jam mulai." class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+                  <label for="bookingNotes" class="block text-sm font-bold mb-1.5">Lokasi / Catatan Tambahan (Opsional)</label>
+                  <textarea id="bookingNotes" name="notes" rows="3" maxlength="250" placeholder="Contoh: Lokasi kampus atau gedung resepsi, estimasi jam mulai sesi." class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
                 </div>
 
-                <button type="submit" class="gs-btn-primary w-full py-3.5 px-6 rounded-xl text-sm sm:text-base font-bold">
-                  Kirim Pemesanan Sekarang
+                <button type="submit" class="gs-btn-primary w-full py-3.5 px-6 rounded-2xl text-sm sm:text-base font-bold shadow-sm">
+                  Kirim Permintaan Booking
                 </button>
               </form>
             </div>
-          </div>
 
-          <div class="lg:col-span-5 space-y-6">
             <div id="kontak" class="gs-card rounded-3xl p-6 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <span class="text-xs font-bold uppercase tracking-wider gs-accent-red">Kontak Langsung</span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-red">Kontak Langsung</span>
                   <h2 class="gs-heading text-xl font-bold mt-0.5">Nomor Fotografer untuk Pertanyaan</h2>
                 </div>
-                <span class="gs-icon-blue w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <span class="gs-icon-blue w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M22 16.92V19.92C22 20.48 21.56 20.93 21 20.99C20.62 21.03 20.24 21.05 19.86 21.05C11.1 21.05 4 13.95 4 5.19C4 4.81 4.02 4.43 4.06 4.05C4.12 3.49 4.57 3.05 5.13 3.05H8.13C8.62 3.05 9.04 3.4 9.12 3.88C9.24 4.62 9.44 5.34 9.72 6.03C9.86 6.38 9.77 6.78 9.49 7.05L8.03 8.51C9.45 11.15 11.61 13.31 14.25 14.73L15.71 13.27C15.98 12.99 16.38 12.9 16.73 13.04C17.42 13.32 18.14 13.52 18.88 13.64C19.36 13.72 19.71 14.14 19.71 14.63L22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
                   </svg>
                 </span>
               </div>
-              <div class="gs-photographer-box p-4 rounded-2xl space-y-2">
-                <p class="text-sm font-bold" id="photographerName">Raka Pratama — Lead Photographer</p>
-                <p class="text-lg font-bold tracking-wide gs-accent-blue" id="photographerPhoneText">+62 812-3456-7890</p>
-                <p class="text-xs gs-text-muted">Jam Konsultasi: Setiap Hari, 08.00 – 20.00 WIB</p>
+              <div class="gs-photographer-box p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-bold" id="photographerName">Raka Pratama — Lead Photographer</p>
+                  <p class="text-lg font-extrabold tracking-wide gs-accent-blue mt-0.5" id="photographerPhoneText">+62 812-3456-7890</p>
+                </div>
+                <span class="gs-badge-blue px-3 py-1 rounded-full text-xs font-bold self-start sm:self-center">08.00 – 20.00 WIB</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <button type="button" id="btnCopyPhone" class="gs-btn-outline px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                <button type="button" id="btnCopyPhone" class="gs-btn-outline px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
                   Salin Nomor
                 </button>
-                <a id="linkWhatsApp" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="gs-btn-secondary px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center">
+                <a id="linkWhatsApp" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="gs-btn-secondary px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center flex items-center justify-center">
                   Chat WhatsApp
                 </a>
-                <a id="linkCallPhone" href="tel:+6281234567890" class="gs-btn-primary px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center">
+                <a id="linkCallPhone" href="tel:+6281234567890" class="gs-btn-primary px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center flex items-center justify-center">
                   Telepon
                 </a>
               </div>
             </div>
+          </div>
 
-            <div id="jadwal" class="gs-card rounded-3xl p-6 space-y-4">
+          <div class="lg:col-span-6 space-y-6">
+            <div id="jadwal" class="gs-card rounded-3xl p-6 sm:p-7 space-y-5">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <span class="text-xs font-bold uppercase tracking-wider gs-accent-blue">Transparansi Jadwal</span>
-                  <h2 class="gs-heading text-xl font-bold mt-0.5">Tanggal yang Telah Dibooking</h2>
+                  <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Transparansi Jadwal</span>
+                  <h2 class="gs-heading text-2xl font-bold mt-0.5">Kalender Ketersediaan</h2>
                 </div>
-                <span id="badgeBookedCount" class="gs-badge-red px-3 py-1 rounded-full text-xs font-bold">0 Tanggal</span>
+                <span id="badgeBookedCount" class="gs-badge-red px-3 py-1 rounded-full text-xs font-bold">0 Terisi</span>
               </div>
-              <p class="text-xs sm:text-sm gs-text-muted">Tanggal berikut sudah terkunci oleh pesanan yang diterima studio dan tidak dapat dipesan ulang.</p>
-              <div id="publicBookedDatesList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+              <div class="gs-calendar-wrap rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <button type="button" id="btnCalPrev" class="gs-btn-outline px-3 py-1.5 rounded-xl text-xs font-bold" aria-label="Bulan sebelumnya">&larr; Prev</button>
+                  <p id="calMonthLabel" class="font-bold text-sm sm:text-base"></p>
+                  <button type="button" id="btnCalNext" class="gs-btn-outline px-3 py-1.5 rounded-xl text-xs font-bold" aria-label="Bulan berikutnya">Next &rarr;</button>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold gs-text-muted pt-1">
+                  <span>Min</span>
+                  <span>Sen</span>
+                  <span>Sel</span>
+                  <span>Rab</span>
+                  <span>Kam</span>
+                  <span>Jum</span>
+                  <span>Sab</span>
+                </div>
+
+                <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-gray-200 text-xs gs-text-muted">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="gs-legend-dot gs-legend-open w-2.5 h-2.5 rounded-full"></span> Tersedia (Klik untuk pilih)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="gs-legend-dot gs-legend-booked w-2.5 h-2.5 rounded-full"></span> Sudah Dibooking
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="gs-legend-dot gs-legend-selected w-2.5 h-2.5 rounded-full"></span> Dipilih
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider gs-text-muted">Daftar Tanggal Terkunci</p>
+                <div id="publicBookedDatesList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -259,10 +394,10 @@
           <div class="gs-card rounded-3xl p-6 sm:p-8 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 class="gs-heading text-xl font-bold">Riwayat Pemesanan Anda</h2>
-                <p class="text-xs sm:text-sm gs-text-muted">Pantau status persetujuan pesanan Anda secara real-time di halaman ini.</p>
+                <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Pelacakan Pesanan</span>
+                <h2 class="gs-heading text-xl sm:text-2xl font-bold mt-0.5">Riwayat Pemesanan Anda</h2>
               </div>
-              <span class="text-xs font-semibold gs-text-muted">Data tersimpan lokal di peramban</span>
+              <span class="gs-pill-warm px-3 py-1 rounded-full text-xs font-semibold">Sinkron otomatis dengan konfirmasi Admin</span>
             </div>
             <div id="userOrdersList" class="space-y-3"></div>
           </div>
@@ -272,38 +407,54 @@
 
     <section id="adminView" class="gs-hidden py-8 sm:py-12">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div class="gs-admin-banner rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="gs-admin-banner rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="gs-badge-blue px-3 py-1 rounded-full text-xs font-bold">Panel Pengelola Studio</span>
             <h1 class="gs-heading text-2xl sm:text-3xl font-bold mt-2">Dashboard Admin Garis Studio</h1>
             <p class="text-xs sm:text-sm gs-text-muted mt-1">Kelola paket fotografi, terima atau tolak pesanan masuk, dan atur tanggal yang telah dibooking.</p>
           </div>
-          <button type="button" id="btnBackToUser" class="gs-btn-outline px-4 py-2.5 rounded-xl text-sm font-semibold self-start sm:self-auto">
-            Kembali ke Tampilan Pelanggan
+          <button type="button" id="btnBackToUser" class="gs-btn-outline px-4 py-2.5 rounded-xl text-sm font-bold self-start sm:self-auto">
+            &larr; Kembali ke Tampilan Pelanggan
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="gs-card rounded-2xl p-5">
-            <p class="text-xs font-semibold gs-text-muted">Menunggu Konfirmasi</p>
-            <p class="text-2xl font-bold gs-accent-red mt-1" id="adminStatPending">0</p>
+          <div class="gs-card rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold gs-text-muted uppercase">Menunggu Konfirmasi</p>
+              <p class="text-3xl font-extrabold gs-accent-red mt-1" id="adminStatPending">0</p>
+            </div>
+            <span class="gs-icon-red w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-sm">!</span>
           </div>
-          <div class="gs-card rounded-2xl p-5">
-            <p class="text-xs font-semibold gs-text-muted">Pesanan Diterima</p>
-            <p class="text-2xl font-bold gs-accent-blue mt-1" id="adminStatAccepted">0</p>
+          <div class="gs-card rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold gs-text-muted uppercase">Pesanan Diterima</p>
+              <p class="text-3xl font-extrabold gs-accent-blue mt-1" id="adminStatAccepted">0</p>
+            </div>
+            <span class="gs-icon-blue w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-sm">&check;</span>
           </div>
-          <div class="gs-card rounded-2xl p-5">
-            <p class="text-xs font-semibold gs-text-muted">Total Paket Aktif</p>
-            <p class="text-2xl font-bold text-gray-800 mt-1" id="adminStatPackages">0</p>
+          <div class="gs-card rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold gs-text-muted uppercase">Total Paket Aktif</p>
+              <p class="text-3xl font-extrabold gs-ink-text mt-1" id="adminStatPackages">0</p>
+            </div>
+            <span class="gs-pill-warm w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-sm">#</span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div class="lg:col-span-7 space-y-6">
             <div class="gs-card rounded-3xl p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="gs-heading text-xl font-bold">Pesanan Masuk &amp; Persetujuan</h2>
-                <span class="text-xs gs-text-muted">Terima pesanan otomatis mengunci tanggal</span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 class="gs-heading text-xl font-bold">Pesanan Masuk &amp; Persetujuan</h2>
+                  <p class="text-xs gs-text-muted">Menekan "Terima Pesanan" otomatis mengunci tanggal di kalender.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter status pesanan">
+                  <button type="button" class="gs-order-filter-btn gs-filter-active px-3 py-1.5 rounded-xl text-xs font-bold" data-order-filter="all">Semua</button>
+                  <button type="button" class="gs-order-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold" data-order-filter="pending">Menunggu</button>
+                  <button type="button" class="gs-order-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold" data-order-filter="accepted">Diterima</button>
+                </div>
               </div>
               <div id="adminOrdersList" class="space-y-3"></div>
             </div>
@@ -318,33 +469,33 @@
             <div class="gs-card rounded-3xl p-6 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="gs-heading text-xl font-bold" id="packageFormTitle">Tambah Paket Baru</h2>
-                <button type="button" id="btnCancelEditPkg" class="gs-hidden text-xs font-semibold gs-accent-red hover:underline">Batal Edit</button>
+                <button type="button" id="btnCancelEditPkg" class="gs-hidden text-xs font-bold gs-accent-red hover:underline">Batal Edit</button>
               </div>
               <form id="adminPackageForm" class="space-y-3.5" novalidate>
                 <input type="hidden" id="editPackageId" value="">
                 <div>
-                  <label for="pkgName" class="block text-xs sm:text-sm font-semibold mb-1">Nama Paket</label>
+                  <label for="pkgName" class="block text-xs sm:text-sm font-bold mb-1">Nama Paket</label>
                   <input type="text" id="pkgName" maxlength="70" placeholder="Contoh: Wedding Gold Signature" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label for="pkgCategory" class="block text-xs sm:text-sm font-semibold mb-1">Kategori</label>
+                    <label for="pkgCategory" class="block text-xs sm:text-sm font-bold mb-1">Kategori</label>
                     <select id="pkgCategory" class="gs-input w-full px-3 py-2.5 rounded-xl text-sm" required>
                       <option value="graduation">Graduation</option>
                       <option value="wedding">Wedding</option>
                     </select>
                   </div>
                   <div>
-                    <label for="pkgPrice" class="block text-xs sm:text-sm font-semibold mb-1">Harga (Rp)</label>
+                    <label for="pkgPrice" class="block text-xs sm:text-sm font-bold mb-1">Harga (Rp)</label>
                     <input type="number" id="pkgPrice" min="50000" max="100000000" step="50000" placeholder="1500000" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                   </div>
                 </div>
                 <div>
-                  <label for="pkgDuration" class="block text-xs sm:text-sm font-semibold mb-1">Durasi Sesi</label>
+                  <label for="pkgDuration" class="block text-xs sm:text-sm font-bold mb-1">Durasi Sesi</label>
                   <input type="text" id="pkgDuration" maxlength="40" placeholder="Contoh: 3 Jam Pemotretan" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                 </div>
                 <div>
-                  <label for="pkgFeatures" class="block text-xs sm:text-sm font-semibold mb-1">Fasilitas (pisahkan dengan koma)</label>
+                  <label for="pkgFeatures" class="block text-xs sm:text-sm font-bold mb-1">Fasilitas (pisahkan dengan koma)</label>
                   <textarea id="pkgFeatures" rows="3" maxlength="250" placeholder="Contoh: 2 Fotografer, 50 Foto Edit, Semua File Asli" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required></textarea>
                 </div>
                 <button type="submit" id="btnSubmitPackage" class="gs-btn-secondary w-full py-3 px-4 rounded-xl text-sm font-bold">
@@ -357,11 +508,11 @@
               <h2 class="gs-heading text-xl font-bold">Kelola Tanggal Terbooking</h2>
               <form id="adminBlockDateForm" class="space-y-3" novalidate>
                 <div>
-                  <label for="blockDateInput" class="block text-xs sm:text-sm font-semibold mb-1">Tandai Tanggal Terbooking Manual</label>
+                  <label for="blockDateInput" class="block text-xs sm:text-sm font-bold mb-1">Tandai Tanggal Terbooking Manual</label>
                   <input type="date" id="blockDateInput" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                 </div>
                 <div>
-                  <label for="blockReasonInput" class="block text-xs sm:text-sm font-semibold mb-1">Keterangan Jadwal</label>
+                  <label for="blockReasonInput" class="block text-xs sm:text-sm font-bold mb-1">Keterangan Jadwal</label>
                   <input type="text" id="blockReasonInput" maxlength="80" placeholder="Contoh: Booking Offline Wedding — Aula Kota" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
                 </div>
                 <button type="submit" class="gs-btn-primary w-full py-2.5 px-4 rounded-xl text-sm font-bold">
@@ -376,16 +527,17 @@
     </section>
   </main>
 
-  <footer class="gs-footer py-8 mt-12">
+  <footer class="gs-footer py-9 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
       <div>
-        <p class="font-bold text-base">Garis Studio</p>
+        <p class="font-extrabold text-base">Garis Studio</p>
         <p class="gs-text-muted mt-0.5">Spesialis Fotografi Graduation &amp; Wedding — Hangat, Modern, Profesional.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-4">
+      <div class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="#portofolio" class="gs-nav-link">Gaya Karya</a>
         <a href="#paket" class="gs-nav-link">Paket</a>
         <a href="#booking" class="gs-nav-link">Booking</a>
-        <a href="#jadwal" class="gs-nav-link">Jadwal</a>
+        <a href="#jadwal" class="gs-nav-link">Kalender</a>
         <a href="#kontak" class="gs-nav-link">Kontak Fotografer</a>
       </div>
     </div>
@@ -399,8 +551,8 @@
       </div>
       <div id="modalBody" class="text-sm gs-text-muted space-y-2"></div>
       <div id="modalActions" class="flex items-center justify-end gap-2.5 pt-2">
-        <button type="button" id="modalCancelBtn" class="gs-btn-outline px-4 py-2 rounded-xl text-sm font-semibold">Batal</button>
-        <button type="button" id="modalConfirmBtn" class="gs-btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Ya, Lanjutkan</button>
+        <button type="button" id="modalCancelBtn" class="gs-btn-outline px-4 py-2 rounded-xl text-sm font-bold">Batal</button>
+        <button type="button" id="modalConfirmBtn" class="gs-btn-primary px-4 py-2 rounded-xl text-sm font-bold">Ya, Lanjutkan</button>
       </div>
     </div>
   </div>
