@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Daftar Akun — Garis Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="auth-extra.css">
+  <style>
+    .gs-auth-bg { min-height: 100vh; background: linear-gradient(135deg, #fbf7f2 0%, #fdeceb 50%, #e9f1fc 100%); }
+    .gs-auth-card { background: #fff; border: 1px solid #e5dacb; box-shadow: 0 20px 50px rgba(24,34,48,.1); }
+    .gs-auth-title { font-family: 'Playfair Display', serif; }
+    .gs-eye-btn { background: none; border: none; cursor: pointer; color: #586477; padding: 0 8px; }
+    .gs-eye-btn:hover { color: #c8322d; }
+    .gs-strength-bar { height: 4px; border-radius: 2px; transition: width .3s ease, background-color .3s ease; }
+  </style>
+</head>
+<body class="gs-auth-bg flex items-center justify-center p-4 py-10">
+  <div class="w-full max-w-md space-y-6">
+    <div class="text-center space-y-1">
+      <a href="../index.html" class="inline-flex items-center gap-2.5 no-underline">
+        <span class="gs-logo-mark inline-flex items-center justify-center w-11 h-11 rounded-2xl shadow-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="14" rx="3.5" stroke="currentColor" stroke-width="2"></rect>
+            <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M8 6L9.5 3.5H14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="gs-auth-title text-2xl font-bold" class="gs-ink-col">Garis Studio</span>
+      </a>
+      <p class="text-sm" class="gs-muted-col">Booking Graduation &amp; Wedding</p>
+    </div>
+
+    <div class="gs-auth-card rounded-3xl p-7 sm:p-8 space-y-5">
+      <div class="text-center">
+        <span class="gs-badge-red px-3 py-1 rounded-full text-xs font-bold">DAFTAR AKUN</span>
+        <h1 class="gs-auth-title text-2xl font-bold mt-2" class="gs-ink-col">Buat Akun Baru</h1>
+        <p class="text-sm mt-1" class="gs-muted-col">Gratis selamanya — akses booking &amp; galeri eksklusif.</p>
+      </div>
+
+      <form id="userSignupForm" class="space-y-4" novalidate>
+        <div>
+          <label for="signupName" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Nama Lengkap</label>
+          <input type="text" id="signupName" maxlength="80" placeholder="Contoh: Nadia Kusuma" autocomplete="name" class="gs-input w-full px-4 py-3 rounded-xl text-sm" required>
+        </div>
+        <div>
+          <label for="signupEmail" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Email</label>
+          <input type="email" id="signupEmail" maxlength="120" placeholder="nama@email.com" autocomplete="email" class="gs-input w-full px-4 py-3 rounded-xl text-sm" required>
+        </div>
+        <div>
+          <label for="signupPhone" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Nomor Telepon / WhatsApp</label>
+          <input type="tel" id="signupPhone" maxlength="18" placeholder="081234567890" autocomplete="tel" class="gs-input w-full px-4 py-3 rounded-xl text-sm" required>
+        </div>
+        <div>
+          <label for="signupPassword" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Sandi (min. 6 karakter)</label>
+          <div class="relative">
+            <input type="password" id="signupPassword" maxlength="100" placeholder="Buat sandi aman" autocomplete="new-password" class="gs-input w-full px-4 py-3 rounded-xl text-sm pr-12" required>
+            <button type="button" class="gs-eye-btn absolute right-3 top-1/2 -translate-y-1/2" id="toggleSignupPass" aria-label="Tampilkan sandi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <div class="mt-1.5 flex gap-1">
+            <div class="gs-strength-bar flex-1 bg-gray-200" id="str1"></div>
+            <div class="gs-strength-bar flex-1 bg-gray-200" id="str2"></div>
+            <div class="gs-strength-bar flex-1 bg-gray-200" id="str3"></div>
+            <div class="gs-strength-bar flex-1 bg-gray-200" id="str4"></div>
+          </div>
+          <p class="text-xs mt-1" class="gs-muted-col" id="strengthLabel"></p>
+        </div>
+        <div>
+          <label for="signupPasswordConfirm" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Konfirmasi Sandi</label>
+          <input type="password" id="signupPasswordConfirm" maxlength="100" placeholder="Ulangi sandi" autocomplete="new-password" class="gs-input w-full px-4 py-3 rounded-xl text-sm" required>
+        </div>
+
+        <div id="signupError" class="gs-hidden px-4 py-3 rounded-xl text-sm font-semibold gs-status-booked"></div>
+
+        <button type="submit" id="btnSignup" class="gs-btn-primary w-full py-3.5 px-6 rounded-2xl text-sm font-bold">
+          Buat Akun Sekarang
+        </button>
+      </form>
+
+      <div class="text-center text-sm" class="gs-muted-col">
+        Sudah punya akun?
+        <a href="user-login.html" class="font-bold gs-accent-red hover:underline">Masuk sekarang</a>
+      </div>
+    </div>
+
+    <div class="text-center text-sm" class="gs-muted-col">
+      <a href="../index.html" class="font-bold gs-accent-blue hover:underline">&larr; Kembali ke halaman utama</a>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none" aria-live="polite"></div>
+  <script src="auth-pages.js" defer></script>
+</body>
+</html>

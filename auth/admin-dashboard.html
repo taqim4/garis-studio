@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Dashboard Admin — Garis Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="auth-extra.css">
+  <style>
+    .gs-dash-nav { background: #182230; color: #e5dacb; min-height: 100vh; }
+    .gs-dash-nav a { color: #c4cdd8; }
+    .gs-dash-nav a:hover, .gs-dash-nav a.gs-nav-active { color: #fff; }
+    .gs-tab-panel { display: none; }
+    .gs-tab-panel.gs-tab-active { display: block; }
+    .gs-photo-thumb { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; }
+    .gs-upload-drop { border: 2px dashed #c8d8ef; border-radius: 16px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+    .gs-upload-drop:hover, .gs-upload-drop.gs-drag-over { border-color: #1e4d8c; background-color: #eaf1fc; }
+    .gs-upload-preview { max-height: 180px; border-radius: 12px; object-fit: contain; }
+    .gs-dash-layout { display: flex; min-height: 100vh; }
+    .gs-dash-sidebar { width: 240px; flex-shrink: 0; }
+    .gs-dash-main { flex: 1; min-width: 0; }
+    @media (max-width: 768px) {
+      .gs-dash-layout { flex-direction: column; }
+      .gs-dash-sidebar { width: 100%; min-height: auto; }
+    }
+  </style>
+</head>
+<body class="gs-body">
+  <div class="gs-dash-layout">
+    <aside class="gs-dash-nav gs-dash-sidebar p-5 flex flex-col gap-6">
+      <div class="flex items-center gap-3">
+        <span class="gs-logo-mark inline-flex items-center justify-center w-10 h-10 rounded-xl">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="14" rx="3.5" stroke="currentColor" stroke-width="2"></rect>
+            <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M8 6L9.5 3.5H14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div>
+          <p class="font-bold text-sm text-white">Garis Studio</p>
+          <p class="text-xs" class="gs-sidebar-muted">Panel Admin</p>
+        </div>
+      </div>
+
+      <div class="gs-highlight-item p-3 rounded-xl">
+        <p class="text-xs" class="gs-sidebar-muted">Login sebagai</p>
+        <p class="font-bold text-sm text-white" id="sidebarAdminName">—</p>
+      </div>
+
+      <nav class="flex flex-col gap-1 text-sm font-semibold">
+        <button type="button" class="gs-tab-btn gs-nav-active text-left px-3 py-2.5 rounded-xl transition-colors" data-tab="tabGallery">
+          Kelola Foto Galeri
+        </button>
+        <button type="button" class="gs-tab-btn text-left px-3 py-2.5 rounded-xl transition-colors" data-tab="tabBooking">
+          Kelola Pesanan
+        </button>
+        <button type="button" class="gs-tab-btn text-left px-3 py-2.5 rounded-xl transition-colors" data-tab="tabPackages">
+          Kelola Paket
+        </button>
+      </nav>
+
+      <div class="mt-auto space-y-2">
+        <a href="../index.html" class="block text-xs px-3 py-2 rounded-xl hover:bg-white/10">&larr; Halaman Utama</a>
+        <button type="button" id="btnAdminLogout" class="w-full text-xs font-bold px-3 py-2 rounded-xl gs-btn-logout-red">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="gs-dash-main p-5 sm:p-7 space-y-6">
+      <div id="tabGallery" class="gs-tab-panel gs-tab-active space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Admin — Galeri Foto</span>
+            <h1 class="gs-heading text-2xl sm:text-3xl font-bold mt-0.5">Kelola Foto Hasil Pemotretan</h1>
+          </div>
+          <span class="gs-badge-blue px-3 py-1 rounded-full text-xs font-bold" id="totalPhotoBadge">0 Foto</span>
+        </div>
+
+        <div class="gs-card rounded-3xl p-6 space-y-5">
+          <h2 class="gs-heading text-xl font-bold">Upload Foto Baru</h2>
+          <form id="uploadPhotoForm" class="space-y-4" novalidate enctype="multipart/form-data">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="photoTitle" class="block text-sm font-bold mb-1.5">Judul Foto</label>
+                <input type="text" id="photoTitle" maxlength="100" placeholder="Contoh: Wisuda Nadia — FMIPA UGM" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
+              </div>
+              <div>
+                <label for="photoCategory" class="block text-sm font-bold mb-1.5">Kategori</label>
+                <select id="photoCategory" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm" required>
+                  <option value="graduation">Graduation</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="other">Lainnya</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="photoDesc" class="block text-sm font-bold mb-1.5">Deskripsi (Opsional)</label>
+              <input type="text" id="photoDesc" maxlength="255" placeholder="Contoh: Sesi outdoor kampus, pagi hari" class="gs-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+            </div>
+
+            <div id="uploadDropZone" class="gs-upload-drop p-6 text-center space-y-2">
+              <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp,image/gif" class="gs-hidden" aria-label="Pilih file foto">
+              <svg class="mx-auto gs-accent-blue" width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 15V19C21 19.55 20.55 20 20 20H4C3.45 20 3 19.55 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M12 3L12 15M12 3L8 7M12 3L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <p class="text-sm font-semibold gs-text-muted">Klik atau seret foto ke sini</p>
+              <p class="text-xs gs-text-muted">JPEG, PNG, WebP, GIF — Maks. 5 MB</p>
+              <button type="button" id="btnPickFile" class="gs-btn-outline px-4 py-2 rounded-xl text-xs font-bold">Pilih File</button>
+            </div>
+
+            <div id="uploadPreviewWrap" class="gs-hidden text-center">
+              <img id="uploadPreviewImg" src="" alt="Preview foto yang akan diunggah" class="gs-upload-preview mx-auto">
+              <p class="text-xs gs-text-muted mt-2" id="uploadPreviewName"></p>
+            </div>
+
+            <div id="uploadError" class="gs-hidden px-4 py-3 rounded-xl text-sm font-semibold gs-status-booked"></div>
+
+            <button type="submit" id="btnUploadPhoto" class="gs-btn-secondary w-full py-3 px-4 rounded-2xl text-sm font-bold">
+              Upload Foto ke Galeri
+            </button>
+          </form>
+        </div>
+
+        <div class="gs-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="gs-heading text-xl font-bold">Semua Foto Galeri</h2>
+            <div class="flex gap-2">
+              <button type="button" class="gs-filter-btn gs-filter-active px-3 py-1.5 rounded-xl text-xs font-bold gs-gallery-filter" data-cat="all">Semua</button>
+              <button type="button" class="gs-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold gs-gallery-filter" data-cat="graduation">Graduation</button>
+              <button type="button" class="gs-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold gs-gallery-filter" data-cat="wedding">Wedding</button>
+            </div>
+          </div>
+          <div id="adminGalleryGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+
+      <div id="tabBooking" class="gs-tab-panel space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-red">Admin — Pesanan</span>
+          <h1 class="gs-heading text-2xl sm:text-3xl font-bold mt-0.5">Kelola Pesanan Masuk</h1>
+          <p class="text-sm gs-text-muted mt-1">Semua data pesanan tersimpan di localStorage peramban untuk proyek ini.</p>
+        </div>
+        <div class="gs-card rounded-3xl p-6">
+          <p class="text-sm gs-text-muted">Buka halaman utama dan aktifkan mode Admin untuk mengelola pesanan secara langsung.</p>
+          <a href="../index.html" class="gs-btn-secondary inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-bold mt-4">
+            Ke Halaman Utama &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div id="tabPackages" class="gs-tab-panel space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider gs-accent-blue">Admin — Paket</span>
+          <h1 class="gs-heading text-2xl sm:text-3xl font-bold mt-0.5">Kelola Paket Fotografi</h1>
+        </div>
+        <div class="gs-card rounded-3xl p-6">
+          <p class="text-sm gs-text-muted">Tambah, perbarui, atau hapus paket fotografi melalui halaman utama mode Admin.</p>
+          <a href="../index.html" class="gs-btn-secondary inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-bold mt-4">
+            Ke Halaman Utama &rarr;
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none" aria-live="polite"></div>
+
+  <div id="lightboxOverlay" class="gs-modal-overlay gs-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Tampilan penuh foto">
+    <button type="button" id="closeLightbox" class="absolute top-4 right-4 gs-btn-outline px-3 py-1.5 rounded-xl text-sm font-bold">Tutup &times;</button>
+    <img id="lightboxImg" src="" alt="Tampilan penuh foto galeri" class="max-w-full max-h-screen rounded-2xl">
+  </div>
+
+  <script src="admin-dashboard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Auth pages supplemental CSS */
+.gs-ink-col      { color: #182230; }
+.gs-muted-col    { color: #586477; }
+.gs-blue-col     { color: #1e4d8c; }
+.gs-sidebar-muted{ color: #8fa5c0; }
+.gs-btn-logout-red { background-color: #c8322d; color: #ffffff; border: none; cursor: pointer; transition: filter .15s ease; }
+.gs-btn-logout-red:hover { filter: brightness(0.9); }

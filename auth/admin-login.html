@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Login Admin — Garis Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="auth-extra.css">
+  <style>
+    .gs-auth-bg { min-height: 100vh; background: linear-gradient(135deg, #fbf7f2 0%, #e9f1fc 50%, #fdeceb 100%); }
+    .gs-auth-card { background: #fff; border: 1px solid #e5dacb; box-shadow: 0 20px 50px rgba(24,34,48,.1); }
+    .gs-auth-title { font-family: 'Playfair Display', serif; }
+    .gs-eye-btn { background: none; border: none; cursor: pointer; color: #586477; padding: 0 8px; }
+    .gs-eye-btn:hover { color: #1e4d8c; }
+    .gs-info-box { background: #eaf1fc; border: 1px solid #c3d9f8; border-radius: 12px; padding: 12px 16px; }
+  </style>
+</head>
+<body class="gs-auth-bg flex items-center justify-center p-4">
+  <div class="w-full max-w-md space-y-6">
+    <div class="text-center space-y-1">
+      <a href="../index.html" class="inline-flex items-center gap-2.5 no-underline">
+        <span class="gs-logo-mark inline-flex items-center justify-center w-11 h-11 rounded-2xl shadow-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="14" rx="3.5" stroke="currentColor" stroke-width="2"></rect>
+            <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M8 6L9.5 3.5H14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="gs-auth-title text-2xl font-bold" class="gs-ink-col">Garis Studio</span>
+      </a>
+      <p class="text-sm" class="gs-muted-col">Panel Admin — Akses Terbatas</p>
+    </div>
+
+    <div class="gs-auth-card rounded-3xl p-7 sm:p-8 space-y-5">
+      <div class="text-center">
+        <span class="gs-badge-blue px-3 py-1 rounded-full text-xs font-bold">ADMIN LOGIN</span>
+        <h1 class="gs-auth-title text-2xl font-bold mt-2" class="gs-ink-col">Masuk sebagai Admin</h1>
+        <p class="text-sm mt-1" class="gs-muted-col">Kelola paket, pesanan, dan galeri foto studio.</p>
+      </div>
+
+      <div class="gs-info-box text-xs" class="gs-blue-col">
+        <strong>Demo:</strong> username <code>taqim</code> · sandi <code>220504</code><br>
+        (Pastikan XAMPP &amp; database sudah aktif sebelum login)
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4" novalidate>
+        <div>
+          <label for="adminUsername" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Username Admin</label>
+          <input type="text" id="adminUsername" maxlength="50" placeholder="Contoh: taqim" autocomplete="username" class="gs-input w-full px-4 py-3 rounded-xl text-sm" required>
+        </div>
+        <div class="relative">
+          <label for="adminPassword" class="block text-sm font-bold mb-1.5" class="gs-ink-col">Sandi</label>
+          <div class="relative">
+            <input type="password" id="adminPassword" maxlength="100" placeholder="Masukkan sandi" autocomplete="current-password" class="gs-input w-full px-4 py-3 rounded-xl text-sm pr-12" required>
+            <button type="button" class="gs-eye-btn absolute right-3 top-1/2 -translate-y-1/2" id="toggleAdminPass" aria-label="Tampilkan sandi">
+              <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="adminLoginError" class="gs-hidden px-4 py-3 rounded-xl text-sm font-semibold gs-status-booked"></div>
+
+        <button type="submit" id="btnAdminLogin" class="gs-btn-secondary w-full py-3.5 px-6 rounded-2xl text-sm font-bold">
+          Masuk ke Panel Admin
+        </button>
+      </form>
+    </div>
+
+    <div class="text-center text-sm" class="gs-muted-col">
+      Bukan admin?
+      <a href="../index.html" class="font-bold gs-accent-blue hover:underline">Kembali ke halaman utama</a>
+      &nbsp;|&nbsp;
+      <a href="user-login.html" class="font-bold gs-accent-red hover:underline">Login sebagai Pelanggan</a>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none" aria-live="polite"></div>
+
+  <script src="../app.js" defer></script>
+  <script src="auth-pages.js" defer></script>
+</body>
+</html>
